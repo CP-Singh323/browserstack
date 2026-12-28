@@ -21,6 +21,12 @@ curl -X POST https://api.browser-use.com/api/v4/runs \
   -d '{"task": "Your task"}'
 ```
 
+## Deploy on Railway
+
+Create a Railway service from this repository. The root `railway.toml` installs the Bun workspace, starts the BrowserCode web server, and configures Railway's health check. Set `OPENCODE_SERVER_PASSWORD` in the service variables before deploying; the server will refuse to start without it. The optional `OPENCODE_SERVER_USERNAME` defaults to `opencode`.
+
+Add a Railway volume mounted at `/data` and set `HOME=/data` if you want BrowserCode's local configuration and data to survive redeployments. Add any model-provider keys (and `BROWSER_USE_API_KEY` when using Browser Use Cloud) as Railway service variables.
+
 ## One-Line Install
 
 Run this in a terminal that supports bash:
