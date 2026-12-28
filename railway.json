@@ -1,0 +1,6 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "deploy": {
+    "startCommand": "bun run --cwd packages/opencode --conditions=browser src/index.ts serve --hostname 0.0.0.0 --port $PORT"
+  }
+}
